@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trinity of Innovation - Computer Exhibition</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(circle at 50% 0%, #1e293b 0%, #0b1120 75%),
+        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 30px 30px, 30px 30px;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 700px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #38bdf8;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
+      border-radius: 16px;
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .nav-radio { display: none; }
+    .page { display: none; animation: fadeIn 0.3s ease-in-out; }
+    #tab-home:checked ~ #home { display: block; }
+    #tab-aurax:checked ~ #aurax { display: block; }
+    #tab-aether:checked ~ #aether { display: block; }
+    #tab-nexabot:checked ~ #nexabot { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .title-row { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }
+    .header-logo { height: 55px; width: auto; border-radius: 8px; object-fit: contain; }
+    h1.main-title {
+      font-size: 2.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: #94a3b8; font-size: 1.05rem; margin-bottom: 35px; }
+    .options-grid { display: flex; flex-direction: column; gap: 18px; }
+    .option-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: inherit;
+    }
+    .option-card:hover {
+      border-color: #38bdf8;
+      background: #26354d;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.15);
+    }
+    .card-title { display: block; font-size: 1.5rem; font-weight: bold; color: #38bdf8; margin-bottom: 4px; }
+    .card-sub { display: block; font-size: 0.95rem; color: #cbd5e1; }
+    .arrow { font-size: 1.5rem; color: #38bdf8; }
+    .project-header { font-size: 2.2rem; color: #38bdf8; margin-bottom: 15px; }
+    .project-desc {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #38bdf8;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+    .project-desc ul { margin-top: 8px; padding-left: 20px; }
+    .project-desc li { margin-bottom: 6px; }
+    .rating-box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+    .rating-box h3 { font-size: 1.1rem; color: #e2e8f0; margin-bottom: 12px; }
+    .star-rating { display: flex; flex-direction: row-reverse; justify-content: center; gap: 10px; }
+    .star-rating input { display: none; }
+    .star-rating label {
+      font-size: 2.4rem;
+      color: #475569;
+      cursor: pointer;
+      transition: color 0.2s, transform 0.15s;
+      user-select: none;
+    }
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input:checked ~ label {
+      color: #fbbf24;
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+    }
+    .star-rating label:hover { transform: scale(1.15); }
+    .feedback-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .feedback-input,
+    .feedback-textarea {
+      width: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .feedback-input:focus,
+    .feedback-textarea:focus {
+      border-color: #38bdf8;
+    }
+    .feedback-textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .submit-btn {
+      margin-top: 15px;
+      background: #38bdf8;
+      color: #0b1120;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .submit-btn:hover { background: #7dd3fc; transform: translateY(-1px); }
+    .back-btn {
+      display: inline-block;
+      background: transparent;
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover { background: #38bdf8; color: #0b1120; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <input type="radio" name="page-tab" id="tab-home" class="nav-radio" checked />
+    <input type="radio" name="page-tab" id="tab-aurax" class="nav-radio" />
+    <input type="radio" name="page-tab" id="tab-aether" class="nav-radio" />
+    <input type="radio" name="page-tab" id="tab-nexabot" class="nav-radio" />
+
+    <!-- OPENING SCREEN -->
+    <div id="home" class="page">
+      <div class="title-row">
+        <img src="https://share.google/WZFSjwe29tASfOD1D" alt="Logo" class="header-logo" />
+        <h1 class="main-title">Trinity of Innovation</h1>
+      </div>
+      <p class="subtitle">Welcome to our Computer Exhibition Showcase. Select a project below to explore &amp; rate.</p>
+      <div class="options-grid">
+        <label for="tab-aurax" class="option-card">
+          <span>
+            <span class="card-title">Aura X</span>
+            <span class="card-sub">Tap to view details and rate Aura X</span>
+          </span>
+          <span class="arrow">➔</span>
+        </label>
+        <label for="tab-aether" class="option-card">
+          <span>
+            <span class="card-title">Aether</span>
+            <span class="card-sub">Tap to view details and rate Aether</span>
+          </span>
+          <span class="arrow">➔</span>
+        </label>
+        <label for="tab-nexabot" class="option-card">
+          <span>
+            <span class="card-title">Nexa Bot</span>
+            <span class="card-sub">Tap to view details and rate Nexa Bot</span>
+          </span>
+          <span class="arrow">➔</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- AURA X PAGE -->
+    <div id="aurax" class="page">
+      <h2 class="project-header">Aura X</h2>
+      <div class="project-desc">
+        <strong>About Aura X:</strong><br />
+        [Rate your feedback with free will of your virtual experience of our project]
+      </div>
+      <form class="rating-box" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="092c3863-2acb-4e4e-b8ce-e163d96eced0" />
+        <input type="hidden" name="Project_Name" value="Aura X" />
+        <h3>Rate this Exhibition Model</h3>
+        <div class="star-rating">
+          <input type="radio" id="aurax-5" name="Star_Rating" value="5 Stars" required /><label for="aurax-5">★</label>
+          <input type="radio" id="aurax-4" name="Star_Rating" value="4 Stars" /><label for="aurax-4">★</label>
+          <input type="radio" id="aurax-3" name="Star_Rating" value="3 Stars" /><label for="aurax-3">★</label>
+          <input type="radio" id="aurax-2" name="Star_Rating" value="2 Stars" /><label for="aurax-2">★</label>
+          <input type="radio" id="aurax-1" name="Star_Rating" value="1 Star" /><label for="aurax-1">★</label>
+        </div>
+        <div class="feedback-fields">
+          <input type="text" name="Visitor_Name" class="feedback-input" placeholder="Your Name" required />
+          <textarea name="Feedback" class="feedback-textarea" placeholder="Write your feedback about Aura X..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit Rating</button>
+      </form>
+      <label for="tab-home" class="back-btn">← Back to Trinity of Innovation</label>
+    </div>
+
+    <!-- AETHER PAGE -->
+    <div id="aether" class="page">
+      <h2 class="project-header">Aether</h2>
+      <div class="project-desc">
+        <strong>About Aether:</strong><br />
+        [Rate your feedback with free will of your virtual experience of our project]
+      </div>
+      <form class="rating-box" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="092c3863-2acb-4e4e-b8ce-e163d96eced0" />
+        <input type="hidden" name="Project_Name" value="Aether" />
+        <h3>Rate this Exhibition Model</h3>
+        <div class="star-rating">
+          <input type="radio" id="aether-5" name="Star_Rating" value="5 Stars" required /><label for="aether-5">★</label>
+          <input type="radio" id="aether-4" name="Star_Rating" value="4 Stars" /><label for="aether-4">★</label>
+          <input type="radio" id="aether-3" name="Star_Rating" value="3 Stars" /><label for="aether-3">★</label>
+          <input type="radio" id="aether-2" name="Star_Rating" value="2 Stars" /><label for="aether-2">★</label>
+          <input type="radio" id="aether-1" name="Star_Rating" value="1 Star" /><label for="aether-1">★</label>
+        </div>
+        <div class="feedback-fields">
+          <input type="text" name="Visitor_Name" class="feedback-input" placeholder="Your Name" required />
+          <textarea name="Feedback" class="feedback-textarea" placeholder="Write your feedback about Aether..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit Rating</button>
+      </form>
+      <label for="tab-home" class="back-btn">← Back to Trinity of Innovation</label>
+    </div>
+
+    <!-- NEXA BOT PAGE -->
+    <div id="nexabot" class="page">
+      <h2 class="project-header">Nexa Bot</h2>
+      <div class="project-desc">
+        <strong>About Nexa Bot:</strong><br />
+        [Rate your feedback with free will of your virtual experience of our project ]
+      </div>
+      <form class="rating-box" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="092c3863-2acb-4e4e-b8ce-e163d96eced0" />
+        <input type="hidden" name="Project_Name" value="Nexa Bot" />
+        <h3>Rate this Exhibition Model</h3>
+        <div class="star-rating">
+          <input type="radio" id="nexabot-5" name="Star_Rating" value="5 Stars" required /><label for="nexabot-5">★</label>
+          <input type="radio" id="nexabot-4" name="Star_Rating" value="4 Stars" /><label for="nexabot-4">★</label>
+          <input type="radio" id="nexabot-3" name="Star_Rating" value="3 Stars" /><label for="nexabot-3">★</label>
+          <input type="radio" id="nexabot-2" name="Star_Rating" value="2 Stars" /><label for="nexabot-2">★</label>
+          <input type="radio" id="nexabot-1" name="Star_Rating" value="1 Star" /><label for="nexabot-1">★</label>
+        </div>
+        <div class="feedback-fields">
+          <input type="text" name="Visitor_Name" class="feedback-input" placeholder="Your Name" required />
+          <textarea name="Feedback" class="feedback-textarea" placeholder="Write your feedback about Nexa Bot..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit Rating</button>
+      </form>
+      <label for="tab-home" class="back-btn">← Back to Trinity of Innovation</label>
+    </div>
+  </div>
+</body>
+</html>
